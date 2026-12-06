@@ -42,13 +42,13 @@ Choose text, text with a silent animation, a diagram, slides, or narrated video.
 
 The file helpers require Python 3.9 or newer. Visual explanations include an HTML page you can open in your browser.
 
-Walk the Flow saves each subject in its own folder under `Simplifier Artifacts`, inside the `Documents` folder in your home directory. Typical locations for a user named `MrN1ceGuy` are shown below.
+Walk the Flow saves each subject in its own folder under `wtf-artifacts`, inside the `Documents` folder in your home directory. Typical locations for a user named `MrN1ceGuy` are shown below.
 
-- **Windows** — `C:\Users\MrN1ceGuy\Documents\Simplifier Artifacts`
-- **macOS** — `/Users/MrN1ceGuy/Documents/Simplifier Artifacts`
-- **Linux** — `/home/MrN1ceGuy/Documents/Simplifier Artifacts`
+- **Windows** — `C:\Users\MrN1ceGuy\Documents\wtf-artifacts`
+- **macOS** — `/Users/MrN1ceGuy/Documents/wtf-artifacts`
+- **Linux** — `/home/MrN1ceGuy/Documents/wtf-artifacts`
 
-To use a different location, tell Walk the Flow “Always save my artifacts in …” and give the full path to your preferred folder.
+To use a different location, tell Walk the Flow “Always save my artifacts in …” and give the full path to your preferred folder. You can use this setting to keep saving to an existing artifact folder after an upgrade. To carry over a saved root or voice pronunciations, copy any existing `artifact-root.txt` and `pronunciations.md` files into `.config/walk-the-flow` under your home directory.
 
 The bundled video renderer uses Kokoro locally and defaults to the Heart voice. Its Python dependencies and model files are installed separately. The [video setup and voice guide](plugins/walk-the-flow/skills/walk-the-flow/references/video-renderer.md#one-time-setup) includes the setup commands and a diagnostic check. Silent stick-figure animations use Pillow 10.1 or newer.
 

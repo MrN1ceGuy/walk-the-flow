@@ -30,12 +30,12 @@ For a voice comparison, pick installed voices and use the same passage for each.
 
 ## One-time setup
 
-On an already configured machine, go straight to rendering. To diagnose a missing dependency, run `python3 scripts/render_video.py doctor`. Both hosts use the same local runtime and model files. An existing compatible interpreter can be selected with `SIMPLIFIER_VIDEO_PYTHON`, and a separate model directory with `SIMPLIFIER_VIDEO_MODELS`.
+On an already configured machine, go straight to rendering. To diagnose a missing dependency, run `python3 scripts/render_video.py doctor`. Both hosts use the same local runtime and model files. An existing compatible interpreter can be selected with `WALK_THE_FLOW_VIDEO_PYTHON`, and a separate model directory with `WALK_THE_FLOW_VIDEO_MODELS`. When upgrading, point these variables at your existing interpreter and models to reuse them. To adopt the new default layout, create the virtual environment at the path below and copy your existing model files into its sibling `models` directory.
 
 On macOS or Linux, one local installation is:
 
 ```sh
-runtime="$HOME/.local/share/simplifier/video"
+runtime="$HOME/.local/share/walk-the-flow/video"
 python3 -m venv "$runtime/venv"
 "$runtime/venv/bin/python" -m pip install kokoro-onnx "Pillow>=10.1" imageio-ffmpeg numpy
 mkdir -p "$runtime/models"

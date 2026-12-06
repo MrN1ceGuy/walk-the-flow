@@ -48,7 +48,7 @@ In narration, say acronyms the way the audience uses them. When a term is spoken
 
 ## Save artifacts together
 
-After intake, use [the directory helper](scripts/artifact_dir.py) from the installed skill for every format. It prints and creates one folder per subject under `~/Documents/Simplifier Artifacts` by default. Resolve the folder again for follow-ups, even in another chat or checkout.
+After intake, use [the directory helper](scripts/artifact_dir.py) from the installed skill for every format. It prints and creates one folder per subject under `~/Documents/wtf-artifacts` by default. Resolve the folder again for follow-ups, even in another chat or checkout.
 
 - For a PR, run `python3 scripts/artifact_dir.py --pr "<PR URL>"`. The host, repository, and PR number identify the folder across formats and title changes. For a local PR comparison supplied as two revisions without a PR URL, use `--project` with a stable repository and branch or topic key. Reuse that key when the reviewed head changes.
 - For a ticket, design, funnel, or investigation, use `--project <stable-key>`, for example `acme-orders-142`. Use a source identifier when available. For a topic without one, reuse its existing folder key or choose a short descriptive key.

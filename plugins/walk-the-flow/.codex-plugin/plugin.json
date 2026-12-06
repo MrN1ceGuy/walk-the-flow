@@ -1,6 +1,6 @@
 {
   "name": "walk-the-flow",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Follow one example through a funnel, a component, or both sides of a PR in text, diagrams, slides, or video.",
   "author": {
     "name": "Dekel Honen"

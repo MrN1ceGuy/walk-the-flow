@@ -10,11 +10,11 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-RUNTIME = Path.home() / ".local" / "share" / "simplifier" / "video"
+RUNTIME = Path.home() / ".local" / "share" / "walk-the-flow" / "video"
 
 
 def use_runtime():
-    python = os.getenv("SIMPLIFIER_VIDEO_PYTHON")
+    python = os.getenv("WALK_THE_FLOW_VIDEO_PYTHON")
     if python is None:
         default = RUNTIME / "venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         if not default.is_file():
@@ -165,7 +165,7 @@ def run(args):
     from video_audio import Narrator, model_files, narrate, subtitles
     import imageio_ffmpeg
     import numpy as np
-    models = Path(os.getenv("SIMPLIFIER_VIDEO_MODELS", str(RUNTIME / "models"))).expanduser()
+    models = Path(os.getenv("WALK_THE_FLOW_VIDEO_MODELS", str(RUNTIME / "models"))).expanduser()
     if args.command in ("doctor", "voices"):
         paths = model_files(models)
         with np.load(paths[1], allow_pickle=False) as data:

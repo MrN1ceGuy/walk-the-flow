@@ -57,7 +57,7 @@ def main():
     action.add_argument("--set-root", metavar="DIR", help="Remember a shared root for future explanations")
     parser.add_argument("--root", metavar="DIR", help="Use a different root for this explanation")
     args = parser.parse_args()
-    config = Path.home() / ".config" / "simplifier" / "artifact-root.txt"
+    config = Path.home() / ".config" / "walk-the-flow" / "artifact-root.txt"
     try:
         if args.set_root is not None:
             if args.root is not None:
@@ -78,7 +78,7 @@ def main():
         elif config.exists():
             root = absolute_root(config.read_text(encoding="utf-8").rstrip("\r\n"))
         else:
-            root = Path.home() / "Documents" / "Simplifier Artifacts"
+            root = Path.home() / "Documents" / "wtf-artifacts"
         destination = root / key
         destination.mkdir(parents=True, exist_ok=True)
         print(destination)
