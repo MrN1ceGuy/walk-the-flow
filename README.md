@@ -1,6 +1,4 @@
-# Walk the Flow
-
-> “WTF is this funnel doing?”
+# Walk the Flow [WTF]
 
 **Walk the Flow** is a skill for Claude Code and Codex. Give it a funnel, a PR, or a design and it follows one example from start to finish. See where a user drops out, which function makes the decision, or how the same input behaves before and after a change.
 
