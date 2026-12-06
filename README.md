@@ -42,11 +42,11 @@ Choose text, text with a silent animation, a diagram, slides, or narrated video.
 
 The file helpers require Python 3.9 or newer. Visual explanations include an HTML page you can open in your browser.
 
-Walk the Flow saves each subject in its own folder under `Simplifier Artifacts`, inside the `Documents` folder in your home directory. Typical locations for a user named `alex` are shown below.
+Walk the Flow saves each subject in its own folder under `Simplifier Artifacts`, inside the `Documents` folder in your home directory. Typical locations for a user named `MrN1ceGuy` are shown below.
 
-- **Windows** — `C:\Users\alex\Documents\Simplifier Artifacts`
-- **macOS** — `/Users/alex/Documents/Simplifier Artifacts`
-- **Linux** — `/home/alex/Documents/Simplifier Artifacts`
+- **Windows** — `C:\Users\MrN1ceGuy\Documents\Simplifier Artifacts`
+- **macOS** — `/Users/MrN1ceGuy/Documents/Simplifier Artifacts`
+- **Linux** — `/home/MrN1ceGuy/Documents/Simplifier Artifacts`
 
 To use a different location, tell Walk the Flow “Always save my artifacts in …” and give the full path to your preferred folder.
 
