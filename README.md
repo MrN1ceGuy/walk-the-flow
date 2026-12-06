@@ -40,7 +40,15 @@ Choose text, text with a silent animation, a diagram, slides, or narrated video.
 
 ## Artifacts and optional video setup
 
-The file helpers use Python 3.9 or newer. Visual outputs include an HTML page you can open in a browser. Each subject gets a folder under `~/Documents/Simplifier Artifacts`. To change the shared location, tell Walk the Flow “Always save my artifacts in …” and supply a folder path.
+The file helpers require Python 3.9 or newer. Visual explanations include an HTML page you can open in your browser.
+
+Walk the Flow saves each subject in its own folder under `Simplifier Artifacts`, inside the `Documents` folder in your home directory. Typical locations for a user named `alex` are shown below.
+
+- **Windows** — `C:\Users\alex\Documents\Simplifier Artifacts`
+- **macOS** — `/Users/alex/Documents/Simplifier Artifacts`
+- **Linux** — `/home/alex/Documents/Simplifier Artifacts`
+
+To use a different location, tell Walk the Flow “Always save my artifacts in …” and give the full path to your preferred folder.
 
 The bundled video renderer uses Kokoro locally and defaults to the Heart voice. Its Python dependencies and model files are installed separately. The [video setup and voice guide](plugins/walk-the-flow/skills/walk-the-flow/references/video-renderer.md#one-time-setup) includes the setup commands and a diagnostic check. Silent stick-figure animations use Pillow 10.1 or newer.
 
