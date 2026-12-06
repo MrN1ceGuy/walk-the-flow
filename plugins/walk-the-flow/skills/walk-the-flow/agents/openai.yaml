@@ -1,0 +1,4 @@
+interface:
+  display_name: "Walk the Flow"
+  short_description: "Explain changes or trace a component’s code flow"
+  default_prompt: "Use $walk-the-flow to ask about any missing focus, format, simplicity level, and audience choices before explaining this work."

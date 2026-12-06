@@ -1,0 +1,20 @@
+{
+  "name": "walk-the-flow-tools",
+  "interface": {
+    "displayName": "Walk the Flow"
+  },
+  "plugins": [
+    {
+      "name": "walk-the-flow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/walk-the-flow"
+      },
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

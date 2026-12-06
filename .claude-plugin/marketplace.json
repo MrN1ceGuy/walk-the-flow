@@ -1,0 +1,16 @@
+{
+  "name": "walk-the-flow-tools",
+  "owner": {
+    "name": "Dekel Honen"
+  },
+  "metadata": {
+    "description": "Install the Walk the Flow skill for technical and business explanations."
+  },
+  "plugins": [
+    {
+      "name": "walk-the-flow",
+      "source": "./plugins/walk-the-flow",
+      "description": "Follow one example through a funnel, a component, or both sides of a PR in text, diagrams, slides, or video."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+<style>
+.code-inspect { margin:2rem 0; --edge:#73838c; --wash:rgba(128,149,160,.10); }
+.code-inspect h2 { margin-bottom:.25rem }
+body:has(.code-inspect) { max-width:84rem }
+.code-inspect .scope { margin:0 0 1rem; font-size:.9rem }
+.code-inspect .workspace { display:grid; gap:1rem; grid-template-columns:minmax(12rem,1fr) minmax(0,2.5fr); align-items:start }
+.code-inspect .flow-menu,.code-inspect article { border:1px solid var(--edge); border-radius:.5rem; padding:1rem; min-width:0 }
+.code-inspect h3,.code-inspect h4 { margin:.15rem 0 .5rem }
+.code-inspect h3 { font-size:1.05rem }
+.code-inspect .flow-menu ul { list-style:none; padding:0; margin:0 0 1rem }
+.code-inspect .flow-menu ul:last-child { margin-bottom:0 }
+.code-inspect .flow-menu a { display:block; padding:.3rem .4rem; font: .86rem/1.4 ui-monospace,monospace }
+.code-inspect .flow-menu { position:sticky; top:1rem; max-height:75vh; overflow:auto }
+.code-inspect .switches { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 }
+.code-inspect .switches a { border:1px solid var(--edge); border-radius:.3rem; padding:.2rem .6rem }
+.code-inspect a[aria-current=true] { background:var(--wash); font-weight:700; border-inline-start:3px solid currentColor }
+.code-inspect a:focus-visible { outline:2px solid currentColor; outline-offset:2px }
+.code-inspect article + article { margin-top:1rem }
+.code-inspect article[hidden] { display:none }
+.code-inspect .location { font:.8rem/1.5 ui-monospace,monospace; overflow-wrap:anywhere }
+.code-inspect pre { overflow:auto; background:var(--wash); padding:.7rem 0; font: .85rem/1.6 ui-monospace,monospace; tab-size:4 }
+.code-inspect pre code { font:inherit }
+.code-inspect .src-line { display:block; width:max-content; min-width:100%; box-sizing:border-box; padding-right:1rem }
+.code-inspect .src-line:target,.code-inspect .targets:target { outline:2px solid currentColor; outline-offset:-2px; background:var(--wash) }
+.code-inspect .ln { display:inline-block; min-width:4ch; margin-right:1rem; padding-left:.5rem; text-align:right; opacity:.7; user-select:none }
+.code-inspect .rel { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap:1rem }
+.code-inspect .rel ul,.code-inspect .targets ul { margin:.15rem 0; padding-left:1.15rem }
+.code-inspect .rel p { margin:0; font-size:.9rem }
+.code-inspect .rel small { display:block }
+.code-inspect article { scroll-margin-top:1rem }
+@media (max-width:760px) { .code-inspect .workspace { grid-template-columns:minmax(0,1fr) } .code-inspect .flow-menu { position:static; max-height:32vh } }
+</style>
+<section class="code-inspect" aria-label="Source inspector">
+<h2>Inspect the code</h2>
+<p class="scope">Select a step to see its source. Underlined calls open their implementations. Callers and calls are scoped to this walkthrough.</p>
+$revisions
+<div class="workspace"><nav class="flow-menu" aria-label="Walkthrough steps">$navigation</nav><div>$implementations</div></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const panels = [...root.querySelectorAll('article')];
+  const steps = [...root.querySelectorAll('.flow-menu a')];
+  function show() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target && root.contains(target) && target.closest('article');
+    const active = panel || panels[0];
+    const [,view,symbol] = active.id.split(':');
+    for (const p of panels) p.hidden = p !== active;
+    for (const group of root.querySelectorAll('.view-group')) group.hidden = group.dataset.view !== view;
+    for (const a of root.querySelectorAll('.switches a')) {
+      const counterpart = document.getElementById('impl:' + a.dataset.view + ':' + symbol);
+      a.hash = counterpart ? counterpart.id : a.dataset.entry;
+      a.textContent = counterpart ? a.dataset.label : a.dataset.label + ' · entry';
+      if (a.dataset.view === view) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    }
+    for (const a of steps) {
+      if (a.hash === '#' + active.id) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    }
+    if (panel) {
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'nearest'});
+    }
+  }
+  show();
+  window.addEventListener('hashchange', show);
+})();
+</script>

@@ -1,0 +1,54 @@
+{
+  "title": "Expense approval",
+  "example": "One $75 claim with a receipt",
+  "actors": [
+    "Employee",
+    "Expense system",
+    "Manager"
+  ],
+  "scenes": [
+    {
+      "phase": "Before",
+      "title": "The claim goes to a manager",
+      "steps": [
+        {
+          "from": "Employee",
+          "to": "Expense system",
+          "label": "The employee submits the receipt",
+          "caption": "Imagine you submit a receipt for seventy-five dollars. It goes to the expense system."
+        },
+        {
+          "from": "Expense system",
+          "to": "Manager",
+          "tone": "warning",
+          "label": "$75 exceeds the $50 limit",
+          "caption": "The old limit is fifty dollars, so your manager has to review the claim."
+        }
+      ]
+    },
+    {
+      "phase": "After",
+      "title": "The same claim qualifies automatically",
+      "steps": [
+        {
+          "from": "Employee",
+          "to": "Expense system",
+          "label": "Replay the same $75 claim",
+          "caption": "Now submit the same receipt. The expense system checks it against the new limit."
+        },
+        {
+          "at": "Expense system",
+          "tone": "positive",
+          "label": "Automatic approval limit",
+          "meter": {
+            "from": 50,
+            "to": 100,
+            "max": 100,
+            "unit": "dollars"
+          },
+          "caption": "The limit is now a hundred dollars. Your claim qualifies, and the system approves it."
+        }
+      ]
+    }
+  ]
+}
