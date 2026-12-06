@@ -46,10 +46,8 @@ The bundled video renderer uses Kokoro locally and defaults to the Heart voice. 
 
 ## Credits
 
-Thanks to the authors of these two optional, MIT-licensed integrations.
-
-- **Narrated Explainer** by ohade and the Narrated Explainer authors turns narrated HTML scenes into MP4 walkthroughs. [GitHub repository](https://github.com/ohade/narrated-explainer)
-- **Stick Scene** by Kamran Ahmed (nilbuild) provides the drawing runtime and scene templates for animated stick-figure explanations. [GitHub repository](https://github.com/nilbuild/stick-scene)
+- [Narrated Explainer](https://github.com/ohade/narrated-explainer)
+- [Stick Scene](https://github.com/nilbuild/stick-scene)
 
 ## License
 
