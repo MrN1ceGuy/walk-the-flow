@@ -8,7 +8,7 @@ Follow the opening exchange in SKILL.md before retrieval. Ask for user-supplied 
 
 Use this order within the agreed scope: conversation and supplied resources → linked ticket/epic and documentation → available curated context/search providers → narrow code inspection as the last resort for missing background. A workspace may independently require a context-provider pull; follow its instructions and explain that requirement, but do not treat it as permission for a broad code scan.
 
-For code verification, inspect the actual agreed diff and targeted definitions/callers. Start with filenames and focused searches instead of dumping whole modules. If finding missing context requires expanding from a named area to a broader repository search, state what is missing and ask before expanding. Reuse inspected sources across follow-ups. Report which areas were inspected and material gaps briefly; do not claim exhaustive coverage.
+For code verification, inspect the actual agreed diff and targeted definitions/callers. Start with filenames and focused searches instead of dumping whole modules. If finding missing context requires expanding from a named area to a broader repository search, state what is missing and ask before expanding. Reuse inspected sources across follow-ups. Track scope and evidence gaps while researching. Keep this inventory out of the explanation.
 
 ## Select sources by the claim
 
@@ -33,7 +33,7 @@ Use a connected knowledge base, repository docs, ADRs, issue trackers, or docume
 
 For a curated store, keep material that answers a concrete missing question. Check whether it is a current contract, historical rationale, draft, or deprecated guidance. Cite the actual document or atom locator. Context may explain why code exists; it does not replace checking what the code does.
 
-If a source is unavailable, report the relevant limitation briefly and continue with accessible evidence. Do not claim that an inaccessible store has no documentation, repeatedly retry unavailable services, or imply that background was verified. Follow applicable provider instructions for any required retry or discrepancy handling.
+If a source is unavailable, continue with accessible evidence. Do not claim that an inaccessible store has no documentation, repeatedly retry unavailable services, or imply that background was verified. Follow applicable provider instructions for any required retry or discrepancy handling.
 
 ## Reconcile and stop
 
@@ -41,6 +41,6 @@ When simplifying an investigation, match each central causal statement to the sp
 
 Treat a source's ranked fixes, mitigations, and experiments as distinct proposals unless it explicitly combines or adopts them. If solutions are outside the request, omit them. If asked about the intended change, use the user's clarified scope and identify the matching proposal; a longer option list does not override that scope. State a material mismatch rather than silently blending the user's correction and the document. Keep mechanism evidence separate from evidence that a proposal fixes the observed incident.
 
-When a material discrepancy exists, distinguish the two statements and their sources: for example, “The design proposes an immediate update; this revision updates it on the next scheduled run.” Check whether differing dates, scope, or revisions resolve it. If they do not, preserve the uncertainty and identify the decision it affects. Do not silently pick the more convenient source or assume an unrecorded design change.
+When a material discrepancy exists, distinguish the two statements and their sources: for example, “The design proposes an immediate update; this revision updates it on the next scheduled run.” Check whether differing dates, scope, or revisions resolve it. If the difference affects the example, attribute each behavior at the step where the paths differ. Do not silently pick the more convenient source or assume an unrecorded design change.
 
-Stop once the explanation's central claims are supported and unresolved gaps are stated. Ask for missing input only if it prevents a useful, accurate explanation. Do not invent supporting context to make the story feel complete.
+Stop once the explanation's central claims are supported. If a missing fact prevents an accurate walkthrough, ask for it before drafting. Do not invent supporting context to make the story feel complete.

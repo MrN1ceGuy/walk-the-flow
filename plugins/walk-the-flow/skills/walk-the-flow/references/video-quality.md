@@ -76,7 +76,9 @@ Use the generated phrase's elapsed time to drive scene events and smooth motion 
 
 ## Check the final artifact
 
-For a PR video, check that the exported frames visibly distinguish Before and After for the same scenario and that the narration explains the consequence. Check the final scene for relevance to the actual finding; remove generic approval/deployment reminders. Apply the PR relevance rules in [the explanation workflow](explanation.md) before synthesizing narration.
+Before synthesis, check the last line of the script. Does it say what happens in the example? A PR can end with “With this change, the expense system approves the same $75 claim automatically.” Remove any unrequested discussion of open questions, next steps, or whether the change has been verified in production. Never add a closing scene to fill the target runtime.
+
+Check that the final spoken line, caption, and visible action all convey the result. Hold that result on screen through the end. For a PR, verify that the exported frames distinguish Before and After for the same scenario.
 
 Inspect the actual exported video or final HTML, not only isolated audio clips or storyboard screenshots. Check audible delivery and captions at the beginning, middle, end, and every clip join. Include a pause, long sentence, and technical term where present. Verify that captions enter with their spoken phrase, do not expose the next phrase early, and do not drift later in the video. As a practical target, investigate offsets greater than about 200 ms at phrase starts; this is an authoring target, not a guarantee of correctness from timestamps alone.
 
@@ -84,4 +86,4 @@ For HTML also test seek, restart, and a different playback speed. For MP4 verify
 
 Where local transcription is available, independently transcribe the exported soundtrack and compare it with the script, including numerical values and critical caveats. A surprising omission in a continuous ASR pass should be checked on the relevant audio interval; ASR can skip content or hallucinate additions. Do not blindly replace authored captions with its output. Use detected word onsets as a secondary timing check, and inspect the cause of material offsets. Decode frames from the actual MP4 at every key scene/phrase, rather than relying solely on pre-encoding screenshots. Check visible motion at multiple times within scenes as well as text layout.
 
-Keep a short build QA note with the voice/sample choice, alignment method, checked playback positions, and remaining limitations. If playback/listening cannot be checked, explicitly mark voice quality and synchronization unverified. If desynchronization is found, repair the timeline and export again; do not deliver it as finished. These checks require media generation and playback capabilities; instructions alone cannot certify an unrendered artifact.
+Keep a short internal build QA note with the voice/sample choice, alignment method, checked playback positions, and remaining limitations. If playback/listening cannot be checked, explicitly mark voice quality and synchronization unverified. If desynchronization is found, repair the timeline and export again; do not deliver it as finished. These checks require media generation and playback capabilities; instructions alone cannot certify an unrendered artifact.

@@ -2,7 +2,7 @@
 
 Read only the section for the requested format. Start from the same grounded explanation; the format changes its presentation, not its claims. The requested duration, slide count, language, or file type takes precedence over defaults.
 
-For an issue-only explanation, use symptom → mechanism → consequence → remaining uncertainty. Do not add a solution slide, repaired-flow diagram, or fix scene. The PR before/after requirement applies to explaining an actual PR change, not to inventing a future state for an investigation.
+For an issue-only explanation, use symptom → mechanism → consequence. Do not add a solution slide, repaired-flow diagram, or fix scene. The PR before/after requirement applies to explaining an actual PR change, not to inventing a future state for an investigation.
 
 Carry the example into the medium. In text, use a short walkthrough or a condition/outcome table. In a diagram, label the example input, arrows at each decision, and outcomes. In slides, keep the case visible as the paths unfold. In video, animate the shared steps once, then replay from each relevant fork with the changed condition visible.
 
@@ -45,7 +45,7 @@ Use the host’s normal desktop launch permissions. If launching fails or the ho
 
 ## Short text
 
-Lead with the change or finding and why it matters. Work the example into the explanation. For a PR, make Before and After explicit. Finish with the material risk, unknown, or takeaway. Put compact citations beside claims or in a short evidence section. Do not repeat the explanation in a trailing summary.
+Lead with the change or finding and why it matters. Work the example into the explanation. For a PR, make Before and After explicit. Finish with the result for the person or system in the example. Put compact citations beside claims or in a short evidence section. Do not repeat the explanation in a trailing summary.
 
 **Text** delivers prose. **Text + diagram** adds the requested diagram. Include a silent stick-figure animation only when the user chooses **Text + animation** or explicitly requests motion, including alongside a diagram. Keep the explanation readable independently.
 
@@ -70,14 +70,14 @@ Check that distinct frames show the handoff and its outcome. Embed the actual GI
 
 - Use a **flow diagram** for decisions, branching, and data movement; use a **sequence diagram** when order and interactions between participants are the point.
 - Prefer Mermaid for a small static engineering diagram unless the user requests another format. Give nodes stable IDs and plain-language labels. Aim for 4–7 visible concepts; split only when it improves understanding.
-- For a PR, show labeled Before and After paths with the same scenario and comparable outcomes. Otherwise show before/after when the difference is the message, or annotate the changed step. Label proposed flows explicitly and distinguish unverified paths from implemented ones.
+- For a PR, show labeled Before and After paths with the same scenario and comparable outcomes. Otherwise show before/after when the difference is the message, or annotate the changed step. Label proposed paths where they diverge. End each branch at its outcome or the last supported event.
 - Use business actors and observable actions for a PM. Introduce component or class names for technical audiences only when useful.
 - Associate structural relationships with evidence in a caption or nearby numbered source list. Do not invent services or synchronous/asynchronous behavior to make a diagram convenient.
 - Inspect the diagram in the local browser page. Verify labels, arrows, ordering, and readability. If the preferred renderer is unavailable, use local SVG or HTML/CSS to show the flow. Label any remaining rendering blocker when delivering partial output.
 
 ## Short presentation
 
-For **Bottom line**, aim for 1–2 slides. For **Keep it simple**, aim for 3–5 slides. Use fewer if sufficient; the user may request a different length. A useful shape is problem and impact, before/after, evidence and tradeoff, then the decision or next step. Omit slides with no material content.
+For **Bottom line**, aim for 1–2 slides. For **Keep it simple**, aim for 3–5 slides. Use fewer if sufficient; the user may request a different length. Introduce the problem, trace the example, and close with its outcome. Omit slides with no material content.
 
 Use one message per slide, assertion-style titles, readable text, and a concrete scenario or diagram. For a PR, include a visible Before/After comparison on one slide or matched consecutive slides. Use business behavior and consequences for PM slides by default. An explicitly selected code focus uses the actual symbols. Put source locators and technical supporting detail in notes or an evidence appendix. Label expected outcomes and proposed behavior visibly, not only in notes.
 
@@ -91,9 +91,9 @@ For a narrated MP4, use the [bundled storyboard renderer](video-renderer.md). Us
 
 Plan 60–120 seconds for a narrated video by default. For a complex PR or funnel, start near 90–120 seconds and extend if needed to tell the story clearly. A specifically requested short runtime takes precedence. Use time for background, a worked example, and meaningful branches. Remove padding on simple topics.
 
-Before synthesis, read the script as a viewer new to the domain. For a PR, it should answer what already worked, which actor made the old decision, what the same concrete input does in the revised flow, and why a surprising step exists. Show **Before** and **After** with the same recognizable request, item, or person on screen. Follow it to an observable outcome in each version. Show where the relevant alternatives end or rejoin. A pair of labels over generic process boxes is insufficient. End on the impact or substantive finding. For an exploration, follow the observed mechanism, its consequence, and any remaining uncertainty.
+Before synthesis, read the script as a viewer new to the domain. For a PR, it should answer what already worked, which actor made the old decision, what the same concrete input does in the revised flow, and why a surprising step exists. Show **Before** and **After** with the same recognizable request, item, or person on screen. Follow it to an observable outcome in each version. Show where the relevant alternatives end or rejoin. A pair of labels over generic process boxes is insufficient. For an exploration, end on the finding or observed effect. Cut any generic status update or follow-up list, even if the source includes one.
 
-For all narrated output, read and apply [video-quality.md](video-quality.md) before generating the full narration. It defines the preferred Heart voice, animated storytelling style, voice audition rules, audio-derived caption alignment, and final export checks. Use that established style for new videos unless the user asks for a different one. Write concise narration and synchronize each visual change to its explanation. Use captions or a transcript, large labels, and meaningful movement. Avoid reading code aloud for a business audience. Keep source references in the transcript, accompanying evidence, or an end frame. Put qualifications that change the conclusion in the narration itself.
+For all narrated output, read and apply [video-quality.md](video-quality.md) before generating the full narration. It defines the preferred Heart voice, animated storytelling style, voice audition rules, audio-derived caption alignment, and final export checks. Use that established style for new videos unless the user asks for a different one. Write concise narration and synchronize each visual change to its explanation. Use captions or a transcript, large labels, and meaningful movement. Avoid reading code aloud for a business audience. Keep source references in transcript notes or accompanying evidence. Explain conditions that change the result at the point where they apply.
 
 ### Optional Narrated Explainer integration
 
@@ -107,7 +107,7 @@ Until rendering is possible, a script and storyboard are useful partial delivera
 
 ### Verify the media
 
-Inspect representative frames and every key scene, verify labels and transitions, and perform the audio and caption checks in video-quality.md against the final exported artifact. A matching transcript alone does not prove synchronization or natural delivery. Check duration, clipping, playback, and readability. Report any unverified audio or playback aspect. Return the actual local media or supported preview, with concise supporting evidence.
+Inspect representative frames and every key scene, verify labels and transitions, and perform the audio and caption checks in video-quality.md against the final exported artifact. A matching transcript alone does not prove synchronization or natural delivery. Check duration, clipping, playback, and readability. Report any material playback limitation separately in the delivery message. Return the actual local media or supported preview, with concise supporting evidence.
 
 ## Optional stick-figure scenes
 
@@ -121,4 +121,4 @@ When packaging upstream code, include its copyright and license notice. [Upstrea
 
 ## Multiple requested formats
 
-Reuse the verified before/after scenario, terminology, uncertainty, and evidence. Adapt density to each medium rather than copying prose onto slides or reading a diff aloud. Assemble the selected formats on the shared browser page and identify any partial output separately.
+Reuse the same example, terminology, conditions, outcome, and evidence. Adapt density to each medium rather than copying prose onto slides or reading a diff aloud. Assemble the selected formats on the shared browser page and identify any partial output separately.

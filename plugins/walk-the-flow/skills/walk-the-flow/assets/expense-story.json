@@ -39,14 +39,14 @@
         {
           "at": "Expense system",
           "tone": "positive",
-          "label": "Automatic approval limit",
+          "label": "The new limit covers the $75 claim",
           "meter": {
             "from": 50,
             "to": 100,
             "max": 100,
             "unit": "dollars"
           },
-          "caption": "The limit is now a hundred dollars. Your claim qualifies, and the system approves it."
+          "caption": "The new limit is a hundred dollars, so the system approves that same claim automatically."
         }
       ]
     }
